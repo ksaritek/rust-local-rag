@@ -1,0 +1,14 @@
+Query: {query}
+Document: {document}
+Page: {page}
+
+Chunk:
+{text}
+
+Consider semantic meaning, not just keyword matches. A chunk is relevant if it:
+- Directly answers the query
+- Provides essential context or definitions
+- Contains logically related information that helps address the query
+
+Does this chunk contain relevant information for the query?
+Answer:

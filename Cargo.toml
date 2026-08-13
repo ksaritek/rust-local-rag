@@ -14,16 +14,28 @@ categories = ["command-line-utilities"]
 name = "rust-local-rag"
 path = "src/main.rs"
 
+[[bin]]
+name = "rag-tui"
+path = "src/bin/rag_tui/main.rs"
+
+[[bin]]
+name = "rag-doctor"
+path = "src/bin/rag_doctor.rs"
+
 [dependencies]
-rmcp = { version = "0.1", features = ["transport-io"] }
-rmcp-macros = "0.1"
-schemars = "0.9"
+# TUI dependencies
+ratatui = "0.29"
+crossterm = { version = "0.28", features = ["event-stream"] }
+rmcp = { version = "0.8", features = ["transport-io", "transport-streamable-http-server"] }
+rmcp-macros = "0.8"
 tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 reqwest = { version = "0.12", features = ["json"] }
 anyhow = "1.0"
-tracing = "0.1"
+axum = "0.8"
+tracing = { version = "0.1", features = ["attributes"] }
 tracing-subscriber = { version = "0.3", features = [
     "fmt",
     "json",
@@ -33,3 +45,24 @@ tracing-subscriber = { version = "0.3", features = [
 uuid = { version = "1.17", features = ["v4"] }
 walkdir = "2.5"
 dotenv = "0.15"
+sha2 = "0.10"
+lru = "0.12"
+futures = "0.3"
+regex = "1"
+srx = { version = "0.1", features = ["from_xml"] }
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite"] }
+chrono = "0.4"
+urlencoding = "2.1"
+lopdf = "0.34"
+arboard = "3"  # Clipboard support for TUI
+tracing-appender = "0.2.4"
+rag-core = { path = "crates/rag-core", features = ["persistence", "tracing"] }
+
+[dev-dependencies]
+lopdf = "0.34"
+serial_test = "3.2.0"
+tempfile = "3.10"
+wiremock = "0.6.5"
+
+[workspace]
+members = ["crates/rag-core", "crates/rag-core-py"]

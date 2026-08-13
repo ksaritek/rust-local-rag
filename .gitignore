@@ -1,8 +1,67 @@
 /target
 /logs
+.env
 
 documents/*.pdf
 data/chunks.json
+data/chunks_*.json
+data/chunks_*.json.tmp
+data/jobs.db
+data/jobs.db-wal
+data/jobs.db-shm
+data/*.bak.*
 
 !documents/.keep
 !data/.keep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+*.egg
+.venv/
+.pytest_cache/
+dist/
+*.whl
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Local config
+.mcp.json
+mcpjungle-config.json
+mcp.db
+
+# Archives (tracked)
+# `.archive/` holds superseded docs kept in-repo.
+.archive/**
+!.archive/README.md
+!.archive/docs/
+!.archive/docs/**
+
+# Development artifacts (not for release)
+.jules/
+CODE_REVIEW_REPORT.md
+PRODUCTION_POLISHING_GUIDE.md
+scripts/
+docs/tracking/
+prompts/reranker_v2.txt
+test_*.sh
+test_*.py
+cleanup_*.py
+
+# Exception: rag-core-py Python tests are tracked
+!crates/rag-core-py/tests/test_*.py
+frontend/node_modules
+frontend/dist
+frontend/.vite
+frontend/.env
+frontend/.env.*
